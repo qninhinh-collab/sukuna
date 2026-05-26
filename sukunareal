@@ -1,0 +1,125 @@
+local UserInputService = game:GetService("UserInputService")
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+
+-- 1. CREATE SCREEN GUI
+local ScreenGui = script.Parent
+if not ScreenGui:IsA("ScreenGui") then
+	ScreenGui = Instance.new("ScreenGui")
+	ScreenGui.Parent = PlayerGui
+end
+ScreenGui.ResetOnSpawn = false
+
+-- 2. CREATE MAIN MENU FRAME (Hidden by default)
+local MenuFrame = Instance.new("Frame")
+MenuFrame.Name = "SukunaMainMenu"
+MenuFrame.Size = UDim2.new(0, 300, 0, 250)
+MenuFrame.Position = UDim2.new(0.5, -150, 0.5, -125) -- Center of the screen
+MenuFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20) -- Dark theme
+MenuFrame.BorderSizePixel = 2
+MenuFrame.BorderColor3 = Color3.fromRGB(139, 0, 0) -- Dark Red Border
+MenuFrame.Visible = false -- Hidden on start
+MenuFrame.Parent = ScreenGui
+
+local MenuCorner = Instance.new("UICorner")
+MenuCorner.CornerRadius = UDim.new(0, 12)
+MenuCorner.Parent = MenuFrame
+
+-- Menu Title
+local TitleLabel = Instance.new("TextLabel")
+TitleLabel.Size = UDim2.new(1, 0, 0, 40)
+TitleLabel.BackgroundColor3 = Color3.fromRGB(35, 0, 0)
+TitleLabel.TextColor3 = Color3.fromRGB(255, 69, 0) -- Neon Orange-Red
+TitleLabel.TextSize = 20
+TitleLabel.Font = Enum.Font.GothamBold
+TitleLabel.Text = "⛩️ SUKUNA SYSTEM ⛩️"
+TitleLabel.Parent = MenuFrame
+
+-- 3. CREATE BUTTONS INSIDE THE MENU
+-- Head Hitbox Button
+local HeadshotButton = Instance.new("TextButton")
+HeadshotButton.Size = UDim2.new(0, 260, 0, 45)
+HeadshotButton.Position = UDim2.new(0, 20, 0, 60)
+HeadshotButton.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+HeadshotButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+HeadshotButton.Text = "Head Hitbox (Size 2): OFF"
+HeadshotButton.Font = Enum.Font.SourceSansBold
+HeadshotButton.TextSize = 16
+HeadshotButton.Parent = MenuFrame
+
+local Corner1 = Instance.new("UICorner")
+Corner1.CornerRadius = UDim.new(0, 6)
+Corner1.Parent = HeadshotButton
+
+-- Invisible Hitbox Button
+local InvisibleButton = Instance.new("TextButton")
+InvisibleButton.Size = UDim2.new(0, 260, 0, 45)
+InvisibleButton.Position = UDim2.new(0, 20, 0, 120)
+InvisibleButton.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+InvisibleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+InvisibleButton.Text = "Invisible Hitbox: OFF"
+InvisibleButton.Font = Enum.Font.SourceSansBold
+InvisibleButton.TextSize = 16
+InvisibleButton.Parent = MenuFrame
+
+local Corner2 = Instance.new("UICorner")
+Corner2.CornerRadius = UDim.new(0, 6)
+Corner2.Parent = InvisibleButton
+
+-- Footer Note
+local FooterLabel = Instance.new("TextLabel")
+FooterLabel.Size = UDim2.new(1, 0, 0, 30)
+FooterLabel.Position = UDim2.new(0, 0, 1, -35)
+FooterLabel.BackgroundTransparency = 1
+FooterLabel.TextColor3 = Color3.fromRGB(150, 150, 150)
+FooterLabel.TextSize = 14
+FooterLabel.Font = Enum.Font.SourceSansItalic
+FooterLabel.Text = "Press [M] to Hide / Show Menu"
+FooterLabel.Parent = MenuFrame
+
+-- --- INTERACTION LOGIC ---
+
+-- Hotkey Configuration (Change Enum.KeyCode.M to any key you want)
+local ToggleKey = Enum.KeyCode.M 
+
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+	if gameProcessed then return end -- Ignore if player is typing in chat
+	
+	if input.KeyCode == ToggleKey then
+		MenuFrame.Visible = not MenuFrame.Visible
+		print("👹 Sukuna Menu status: " .. (MenuFrame.Visible and "VISIBLE" or "HIDDEN"))
+	end
+end)
+
+-- Button Toggle States
+local isHeadshotEnabled = false
+local isInvisibleEnabled = false
+
+-- Head Hitbox Toggle
+HeadshotButton.MouseButton1Click:Connect(function()
+	isHeadshotEnabled = not isHeadshotEnabled
+	if isHeadshotEnabled then
+		HeadshotButton.Text = "Head Hitbox (Size 2): ON"
+		HeadshotButton.BackgroundColor3 = Color3.fromRGB(0, 120, 0) -- Dark Green when ON
+		print("⚡ [Sukuna System] Head Hitbox Size 2 Enabled.")
+	else
+		HeadshotButton.Text = "Head Hitbox (Size 2): OFF"
+		HeadshotButton.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+		print("🛑 [Sukuna System] Head Hitbox Disabled.")
+	end
+end)
+
+-- Invisible Hitbox Toggle
+InvisibleButton.MouseButton1Click:Connect(function()
+	isInvisibleEnabled = not isInvisibleEnabled
+	if isInvisibleEnabled then
+		InvisibleButton.Text = "Invisible Hitbox: ON"
+		InvisibleButton.BackgroundColor3 = Color3.fromRGB(0, 120, 0)
+		print("⚡ [Sukuna System] Invisible Hitbox Enabled.")
+	else
+		InvisibleButton.Text = "Invisible Hitbox: OFF"
+		InvisibleButton.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+		print("🛑 [Sukuna System] Invisible Hitbox Disabled.")
+	end
+end)
